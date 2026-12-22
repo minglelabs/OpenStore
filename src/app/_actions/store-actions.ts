@@ -9,6 +9,7 @@ import {
   cancelCheckoutOrder,
   confirmCheckoutOrder,
   createCheckoutOrder,
+  getCheckoutOrderById,
   hidePurchase,
   pauseDownload,
   queueInstall,
@@ -25,7 +26,15 @@ import {
   toggleNotification,
   unhidePurchase,
 } from "@/lib/store-service";
+import { getRemovedAppSlugs } from "@/server/transparency/store";
 import { checkoutPlatforms, paymentMethodTypes } from "@/server/commerce/contracts/registry";
+
+/** Sends people to the app page, which shows the public removal reason. */
+async function redirectIfRemoved(appSlug: string) {
+  if ((await getRemovedAppSlugs()).includes(appSlug)) {
+    redirect(`/apps/${encodeURIComponent(appSlug)}`);
+  }
+}
 
 const slugActionSchema = z.object({
   slug: z.string().trim().min(1),
@@ -120,6 +129,7 @@ export async function removeFromWishlistAction(formData: FormData) {
 
 export async function queueInstallAction(formData: FormData) {
   const { slug, returnPath } = parseFormData(formData, slugActionSchema);
+  await redirectIfRemoved(slug);
   queueInstall(slug);
   const target = safePath(returnPath, "/library");
   revalidateStorePaths([target, "/library"]);
@@ -224,6 +234,7 @@ export async function reportDeveloperAction(formData: FormData) {
 
 export async function createCheckoutOrderAction(formData: FormData) {
   const values = parseFormData(formData, checkoutCreateSchema);
+  await redirectIfRemoved(values.appSlug);
   const order = createCheckoutOrder({
     appSlug: values.appSlug,
     countryCode: values.countryCode,
@@ -243,6 +254,8 @@ export async function createCheckoutOrderAction(formData: FormData) {
 
 export async function confirmCheckoutOrderAction(formData: FormData) {
   const values = parseFormData(formData, checkoutOrderSchema);
+  const pendingOrder = getCheckoutOrderById(values.id);
+  await redirectIfRemoved(pendingOrder?.appSlug ?? values.appSlug);
   confirmCheckoutOrder({
     id: values.id,
     paymentMethod: values.paymentMethod,

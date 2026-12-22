@@ -16,8 +16,11 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
+import { CaseRow, panelClass } from "@/components/store/transparency";
 import { getCaller } from "@/server/api/server";
 import { formatCompactNumber } from "@/lib/utils";
+import { isRemovalInForce } from "@/server/transparency/cases";
+import { getAppCases } from "@/server/transparency/store";
 
 function getPrimaryAction(status: string) {
   switch (status) {
@@ -49,19 +52,33 @@ export default async function AppDetailPage({ params }: AppDetailPageProps) {
     notFound();
   }
 
+  const cases = await getAppCases(app.slug);
+  const removal = cases.find(isRemovalInForce);
   const returnPath = `/apps/${app.slug}`;
   const needsCheckout =
+    !removal &&
     app.priceLabel !== "Free" &&
     app.status !== "installed" &&
     app.status !== "queued" &&
     app.status !== "update";
   const canQueueInstall =
+    !removal &&
     app.priceLabel === "Free" &&
     (app.status === "available" || app.status === "wishlist");
   const isWishlisted = app.status === "wishlist";
 
   return (
     <>
+      {removal ? (
+        <section className={panelClass}>
+          <SectionHeading
+            title="This app was removed from OpenStore"
+            description={removal.events.findLast((event) => event.type === "APP_REMOVED")?.statement}
+            href={`/transparency/${removal.id}`}
+            action="See the full case"
+          />
+        </section>
+      ) : null}
       <section
         className="overflow-hidden rounded-[40px] border border-white/45 p-6 shadow-[0_24px_60px_rgba(17,28,55,0.12)]"
         style={{
@@ -109,7 +126,7 @@ export default async function AppDetailPage({ params }: AppDetailPageProps) {
                   </SubmitButton>
                 </form>
               ) : (
-                <Button disabled>{getPrimaryAction(app.status)}</Button>
+                <Button disabled>{removal ? "Removed" : getPrimaryAction(app.status)}</Button>
               )}
               {isWishlisted ? (
                 <form action={removeFromWishlistAction}>
@@ -202,6 +219,19 @@ export default async function AppDetailPage({ params }: AppDetailPageProps) {
                   {highlight}
                 </div>
               ))}
+            </div>
+          </div>
+
+          <div className="rounded-[34px] border border-white/40 bg-white/75 p-6 shadow-[0_16px_40px_rgba(17,28,55,0.08)]">
+            <SectionHeading eyebrow="Transparency" title="Store decisions about this app" />
+            <div className="mt-5 space-y-3">
+              {cases.length ? (
+                cases.map((item) => <CaseRow key={item.id} item={item} />)
+              ) : (
+                <p className="text-sm text-[var(--ink-soft)]">
+                  No published review or removal cases for this app yet.
+                </p>
+              )}
             </div>
           </div>
 

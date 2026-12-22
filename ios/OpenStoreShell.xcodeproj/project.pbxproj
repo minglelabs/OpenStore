@@ -7,32 +7,78 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		11DD586089389CC119D61B20 /* WebStorefrontView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6620D664486CCDA36AC95BC8 /* WebStorefrontView.swift */; };
+		37AD82B46218D1500DF5F3EC /* AppConfiguration.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2B606C3B2E3FE1CACB676791 /* AppConfiguration.swift */; };
+		413492FF1EC5B8B13BDE6CF6 /* LogVerifierTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 37E422B09DE4CB3403A37170 /* LogVerifierTests.swift */; };
+		51937D48DA0E09C04A4F19BD /* AppsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 90DF187C0ABB5C9C251F3EA1 /* AppsView.swift */; };
 		5262F08CC823C108CF3C0AE8 /* OpenStoreShellApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1359FEAE8D321DD56FB621E8 /* OpenStoreShellApp.swift */; };
-		AE21E253F22A6257D004A5AA /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5FDFB3422232830496FBD980 /* ContentView.swift */; };
+		5F55786B9F51A3B750EDFE89 /* LogVerifier.swift in Sources */ = {isa = PBXBuildFile; fileRef = DFD3589FB65F6B0BF66B3DE5 /* LogVerifier.swift */; };
+		84D848BC1F87DCAC351FAB96 /* Models.swift in Sources */ = {isa = PBXBuildFile; fileRef = 229FD0E1E734411C08383444 /* Models.swift */; };
+		9E88FBAD92FCE4465AF2E122 /* Loadable.swift in Sources */ = {isa = PBXBuildFile; fileRef = CE8081D85A629A72E6DAA3F1 /* Loadable.swift */; };
+		B4CF71C71C78189E13966F49 /* StoreAPI.swift in Sources */ = {isa = PBXBuildFile; fileRef = 195BD047EA7804E1F2245402 /* StoreAPI.swift */; };
+		C6D88CA6A40CA9D4F0904FCB /* RulesView.swift in Sources */ = {isa = PBXBuildFile; fileRef = EE2156C0864415092DE73151 /* RulesView.swift */; };
+		ED9A6BE73CBE2E366FEED056 /* TransparencyView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 18964D8E5D64CA98A85FE218 /* TransparencyView.swift */; };
 /* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		66C838D6268DAA64779F117D /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 7CC8D518C5A4F7D6ED6C05EF /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 483276CACC76D02F4D099E53;
+			remoteInfo = OpenStoreShell;
+		};
+/* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
 		1359FEAE8D321DD56FB621E8 /* OpenStoreShellApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OpenStoreShellApp.swift; sourceTree = "<group>"; };
+		18964D8E5D64CA98A85FE218 /* TransparencyView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TransparencyView.swift; sourceTree = "<group>"; };
+		195BD047EA7804E1F2245402 /* StoreAPI.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StoreAPI.swift; sourceTree = "<group>"; };
+		229FD0E1E734411C08383444 /* Models.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Models.swift; sourceTree = "<group>"; };
+		2B606C3B2E3FE1CACB676791 /* AppConfiguration.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppConfiguration.swift; sourceTree = "<group>"; };
+		37E422B09DE4CB3403A37170 /* LogVerifierTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LogVerifierTests.swift; sourceTree = "<group>"; };
 		412952A95867F2193529459A /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
-		5FDFB3422232830496FBD980 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+		4F7EF4B83E5CCD1C36B6683B /* OpenStoreTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = OpenStoreTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		64DEDCA1489A5EC0E9889BA1 /* OpenStoreShell.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = OpenStoreShell.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		6620D664486CCDA36AC95BC8 /* WebStorefrontView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WebStorefrontView.swift; sourceTree = "<group>"; };
+		90DF187C0ABB5C9C251F3EA1 /* AppsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppsView.swift; sourceTree = "<group>"; };
+		CE8081D85A629A72E6DAA3F1 /* Loadable.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Loadable.swift; sourceTree = "<group>"; };
+		DFD3589FB65F6B0BF66B3DE5 /* LogVerifier.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LogVerifier.swift; sourceTree = "<group>"; };
+		EE2156C0864415092DE73151 /* RulesView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RulesView.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXGroup section */
 		1917B8924C280D5102C8BF5C /* OpenStoreShell */ = {
 			isa = PBXGroup;
 			children = (
-				5FDFB3422232830496FBD980 /* ContentView.swift */,
+				2B606C3B2E3FE1CACB676791 /* AppConfiguration.swift */,
+				90DF187C0ABB5C9C251F3EA1 /* AppsView.swift */,
 				412952A95867F2193529459A /* Info.plist */,
+				CE8081D85A629A72E6DAA3F1 /* Loadable.swift */,
+				DFD3589FB65F6B0BF66B3DE5 /* LogVerifier.swift */,
+				229FD0E1E734411C08383444 /* Models.swift */,
 				1359FEAE8D321DD56FB621E8 /* OpenStoreShellApp.swift */,
+				EE2156C0864415092DE73151 /* RulesView.swift */,
+				195BD047EA7804E1F2245402 /* StoreAPI.swift */,
+				18964D8E5D64CA98A85FE218 /* TransparencyView.swift */,
+				6620D664486CCDA36AC95BC8 /* WebStorefrontView.swift */,
 			);
 			path = OpenStoreShell;
+			sourceTree = "<group>";
+		};
+		D68A559E8E3125E74BCB454F /* OpenStoreTests */ = {
+			isa = PBXGroup;
+			children = (
+				37E422B09DE4CB3403A37170 /* LogVerifierTests.swift */,
+			);
+			path = OpenStoreTests;
 			sourceTree = "<group>";
 		};
 		DFBDEAA7ABB9D0B8C04C7A18 /* Products */ = {
 			isa = PBXGroup;
 			children = (
 				64DEDCA1489A5EC0E9889BA1 /* OpenStoreShell.app */,
+				4F7EF4B83E5CCD1C36B6683B /* OpenStoreTests.xctest */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -41,6 +87,7 @@
 			isa = PBXGroup;
 			children = (
 				1917B8924C280D5102C8BF5C /* OpenStoreShell */,
+				D68A559E8E3125E74BCB454F /* OpenStoreTests */,
 				DFBDEAA7ABB9D0B8C04C7A18 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -64,6 +111,24 @@
 			productName = OpenStoreShell;
 			productReference = 64DEDCA1489A5EC0E9889BA1 /* OpenStoreShell.app */;
 			productType = "com.apple.product-type.application";
+		};
+		E06D2380C9AEC65F4E7164F4 /* OpenStoreTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = A56DB68C4BEB08EC581951D3 /* Build configuration list for PBXNativeTarget "OpenStoreTests" */;
+			buildPhases = (
+				D623F72BC2098B5467008A42 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				D449776E74B2F0CAF76C6AD6 /* PBXTargetDependency */,
+			);
+			name = OpenStoreTests;
+			packageProductDependencies = (
+			);
+			productName = OpenStoreTests;
+			productReference = 4F7EF4B83E5CCD1C36B6683B /* OpenStoreTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
 		};
 /* End PBXNativeTarget section */
 
@@ -95,6 +160,7 @@
 			projectRoot = "";
 			targets = (
 				483276CACC76D02F4D099E53 /* OpenStoreShell */,
+				E06D2380C9AEC65F4E7164F4 /* OpenStoreTests */,
 			);
 		};
 /* End PBXProject section */
@@ -104,12 +170,36 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				AE21E253F22A6257D004A5AA /* ContentView.swift in Sources */,
+				37AD82B46218D1500DF5F3EC /* AppConfiguration.swift in Sources */,
+				51937D48DA0E09C04A4F19BD /* AppsView.swift in Sources */,
+				9E88FBAD92FCE4465AF2E122 /* Loadable.swift in Sources */,
+				5F55786B9F51A3B750EDFE89 /* LogVerifier.swift in Sources */,
+				84D848BC1F87DCAC351FAB96 /* Models.swift in Sources */,
 				5262F08CC823C108CF3C0AE8 /* OpenStoreShellApp.swift in Sources */,
+				C6D88CA6A40CA9D4F0904FCB /* RulesView.swift in Sources */,
+				B4CF71C71C78189E13966F49 /* StoreAPI.swift in Sources */,
+				ED9A6BE73CBE2E366FEED056 /* TransparencyView.swift in Sources */,
+				11DD586089389CC119D61B20 /* WebStorefrontView.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		D623F72BC2098B5467008A42 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				413492FF1EC5B8B13BDE6CF6 /* LogVerifierTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		D449776E74B2F0CAF76C6AD6 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 483276CACC76D02F4D099E53 /* OpenStoreShell */;
+			targetProxy = 66C838D6268DAA64779F117D /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
 
 /* Begin XCBuildConfiguration section */
 		5C481EAFC6840AC7755DCF89 /* Release */ = {
@@ -261,6 +351,42 @@
 			};
 			name = Release;
 		};
+		D07C3BC320409C84673B3CF8 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.minglelabs.openstore.tests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/OpenStore.app/OpenStore";
+			};
+			name = Debug;
+		};
+		D1DFC074CBA8C13B46A23591 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.minglelabs.openstore.tests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/OpenStore.app/OpenStore";
+			};
+			name = Release;
+		};
 		FCA975CD2C50E18CEC3FC13E /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
@@ -302,6 +428,15 @@
 			buildConfigurations = (
 				945B37ECA1D8A0A8BFFB9302 /* Debug */,
 				5C481EAFC6840AC7755DCF89 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		A56DB68C4BEB08EC581951D3 /* Build configuration list for PBXNativeTarget "OpenStoreTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				D07C3BC320409C84673B3CF8 /* Debug */,
+				D1DFC074CBA8C13B46A23591 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Debug;

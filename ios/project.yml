@@ -35,4 +35,19 @@ targets:
           - $(inherited)
           - "@executable_path/Frameworks"
     scheme:
-      testTargets: []
+      testTargets:
+        - OpenStoreTests
+
+  OpenStoreTests:
+    type: bundle.unit-test
+    platform: iOS
+    deploymentTarget: "18.0"
+    sources:
+      - path: OpenStoreTests
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.minglelabs.openstore.tests
+        TEST_HOST: $(BUILT_PRODUCTS_DIR)/OpenStore.app/OpenStore
+        GENERATE_INFOPLIST_FILE: YES
+    dependencies:
+      - target: OpenStoreShell
