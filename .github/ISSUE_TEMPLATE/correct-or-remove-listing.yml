@@ -1,0 +1,27 @@
+name: Correct or remove a listing
+description: Something is wrong, or you make this app and do not want it listed
+title: "Listing: "
+body:
+  - type: input
+    id: app
+    attributes:
+      label: App
+    validations:
+      required: true
+  - type: dropdown
+    id: request
+    attributes:
+      label: Request
+      options:
+        - Correct a detail
+        - Remove my app from the catalog
+        - Report a problem with the app
+    validations:
+      required: true
+  - type: textarea
+    id: detail
+    attributes:
+      label: Details
+      description: For a correction, link to a source. For a removal, tell us how we can confirm that the app is yours.
+    validations:
+      required: true

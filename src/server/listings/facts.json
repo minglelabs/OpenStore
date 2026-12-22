@@ -1,0 +1,480 @@
+{
+  "checkedAt": "2026-12-22",
+  "apps": {
+    "signal": {
+      "developer": "Signal Messenger, LLC",
+      "version": "8.41.1",
+      "price": "Free",
+      "minimumOs": "15.0",
+      "releasedAt": "2026-12-18",
+      "license": "AGPL-3.0",
+      "commit": "8bbac7867195482f5f91d51aa5f2d93d323adeda",
+      "permissionKeys": [
+        "NSAppleMusicUsageDescription",
+        "NSCameraUsageDescription",
+        "NSContactsUsageDescription",
+        "NSFaceIDUsageDescription",
+        "NSLocalNetworkUsageDescription",
+        "NSLocationWhenInUseUsageDescription",
+        "NSMicrophoneUsageDescription",
+        "NSPhotoLibraryAddUsageDescription",
+        "NSPhotoLibraryUsageDescription"
+      ]
+    },
+    "simplex-chat": {
+      "developer": "SimpleX Chat Ltd",
+      "version": "7.1.10",
+      "price": "Free",
+      "minimumOs": "15.0",
+      "releasedAt": "2026-12-21",
+      "license": "AGPL-3.0",
+      "commit": "303e0d9798d35c35f28ef1fe20af372316c7722f",
+      "permissionKeys": [
+        "NSCameraUsageDescription",
+        "NSFaceIDUsageDescription",
+        "NSLocalNetworkUsageDescription",
+        "NSMicrophoneUsageDescription",
+        "NSPhotoLibraryAddUsageDescription"
+      ]
+    },
+    "element-x": {
+      "developer": "Vector Creations Limited",
+      "version": "26.12.3",
+      "price": "Free",
+      "minimumOs": "18.5",
+      "releasedAt": "2026-12-17",
+      "license": "AGPL-3.0",
+      "commit": "011e45d669321c5398da3d5b4757eed8bcd9c8f2",
+      "permissionKeys": [
+        "NSCameraUsageDescription",
+        "NSFaceIDUsageDescription",
+        "NSLocationAlwaysAndWhenInUseUsageDescription",
+        "NSLocationWhenInUseUsageDescription",
+        "NSMicrophoneUsageDescription",
+        "NSPhotoLibraryAddUsageDescription"
+      ]
+    },
+    "mastodon": {
+      "developer": "Mastodon GmbH",
+      "version": "2026.09",
+      "price": "Free",
+      "minimumOs": "18.6",
+      "releasedAt": "2026-12-14",
+      "license": "GPL-3.0",
+      "commit": "6891b7dfeced1dfca5161ed918dd48210a059dc4",
+      "permissionKeys": [
+        "NSCameraUsageDescription",
+        "NSPhotoLibraryAddUsageDescription"
+      ]
+    },
+    "ice-cubes": {
+      "developer": "Thomas Ricouard",
+      "version": "2.1.6",
+      "price": "Free",
+      "minimumOs": "18.5",
+      "releasedAt": "2026-10-14",
+      "license": "AGPL-3.0",
+      "commit": "98098b9c4b5928f89f338203193c2bf40ab7f38c",
+      "permissionKeys": [
+        "NSCameraUsageDescription",
+        "NSPhotoLibraryAddUsageDescription",
+        "NSPhotoLibraryUsageDescription"
+      ]
+    },
+    "bluesky": {
+      "developer": "Bluesky PBLLC",
+      "version": "1.139.1",
+      "price": "Free",
+      "minimumOs": "16.4",
+      "releasedAt": "2026-12-10",
+      "license": "MIT",
+      "commit": "e7fde459877f5c3c8406e9872682076a9f609279",
+      "permissionKeys": [
+        "NSCameraUsageDescription",
+        "NSPhotoLibraryAddUsageDescription",
+        "NSPhotoLibraryUsageDescription"
+      ]
+    },
+    "bitwarden": {
+      "developer": "Bitwarden Inc",
+      "version": "2026.12.0",
+      "price": "Free",
+      "minimumOs": "15.0",
+      "releasedAt": "2026-12-11",
+      "license": "GPL-3.0",
+      "commit": "1345cf4bbaead91d7fa245a2570f264b6a444a32",
+      "permissionKeys": [
+        "NSCameraUsageDescription",
+        "NSFaceIDUsageDescription",
+        "NSPhotoLibraryUsageDescription"
+      ]
+    },
+    "proton-pass": {
+      "developer": "Proton AG",
+      "version": "1.25.0",
+      "price": "Free",
+      "minimumOs": "17.0",
+      "releasedAt": "2026-12-14",
+      "license": "GPL-3.0",
+      "commit": "c986949e3d4deda33a10e8988b67be731c2f9595",
+      "permissionKeys": [
+        "NSCameraUsageDescription",
+        "NSFaceIDUsageDescription"
+      ]
+    },
+    "proton-vpn": {
+      "developer": "Proton AG",
+      "version": "8.0.0",
+      "price": "Free",
+      "minimumOs": "17.0",
+      "releasedAt": "2026-11-09",
+      "license": "GPL-3.0",
+      "commit": "d851e0fd1bad01a103d65bf816f2acc99115ff35",
+      "permissionKeys": [
+        "NSCameraUsageDescription",
+        "NSFaceIDUsageDescription",
+        "NSUserNotificationsUsageDescription"
+      ]
+    },
+    "2fas": {
+      "developer": "Two Factor Authentication Service, Inc.",
+      "version": "6.0.5",
+      "price": "Free",
+      "minimumOs": "18.6",
+      "releasedAt": "2026-12-14",
+      "license": "GPL-3.0",
+      "commit": "60076eafb8b41fff743cd1e5fd87bc534566426f",
+      "permissionKeys": [
+        "NSCameraUsageDescription",
+        "NSFaceIDUsageDescription"
+      ]
+    },
+    "ente-auth": {
+      "developer": "Ente Technologies, Inc.",
+      "version": "4.4.27",
+      "price": "Free",
+      "minimumOs": "15.0",
+      "releasedAt": "2026-11-19",
+      "license": "AGPL-3.0",
+      "commit": "cf3caa0181075fd77c30cfc24e5cf775ceb55177",
+      "permissionKeys": [
+        "NSCameraUsageDescription",
+        "NSFaceIDUsageDescription",
+        "NSPhotoLibraryUsageDescription"
+      ]
+    },
+    "firefox": {
+      "developer": "Mozilla Corporation",
+      "version": "162.1.1",
+      "price": "Free",
+      "minimumOs": "15.0",
+      "releasedAt": "2026-12-18",
+      "license": "MPL-2.0",
+      "commit": "1cf1a164a3caaa947848a1dfc61959e0bb4fdcb7",
+      "permissionKeys": [
+        "NSCameraUsageDescription",
+        "NSFaceIDUsageDescription",
+        "NSLocationWhenInUseUsageDescription",
+        "NSMicrophoneUsageDescription",
+        "NSPhotoLibraryAddUsageDescription",
+        "NSSpeechRecognitionUsageDescription"
+      ]
+    },
+    "duckduckgo": {
+      "developer": "Duck Duck Go, Inc.",
+      "version": "7.250.0",
+      "price": "Free",
+      "minimumOs": "15.0",
+      "releasedAt": "2026-12-14",
+      "license": "Apache-2.0",
+      "commit": "8bed36201e801da3e9b0c9ce7cac788270bd0b09",
+      "permissionKeys": [
+        "NSCameraUsageDescription",
+        "NSFaceIDUsageDescription",
+        "NSLocationWhenInUseUsageDescription",
+        "NSMicrophoneUsageDescription",
+        "NSPhotoLibraryAddUsageDescription",
+        "NSSpeechRecognitionUsageDescription"
+      ]
+    },
+    "netnewswire": {
+      "developer": "Brent Simmons",
+      "version": "7.4.1",
+      "price": "Free",
+      "minimumOs": "18.0",
+      "releasedAt": "2026-12-22",
+      "license": "MIT",
+      "commit": "f58920f9d4b4e1d404ef979376b7f6202a250a39",
+      "permissionKeys": [
+        "NSPhotoLibraryAddUsageDescription"
+      ]
+    },
+    "wikipedia": {
+      "developer": "Wikimedia Foundation",
+      "version": "2026.12.15",
+      "price": "Free",
+      "minimumOs": "17.6",
+      "releasedAt": "2026-12-15",
+      "license": "MIT",
+      "commit": "561e231e872d3cc9f0e9b01dc8a1821a01f9d80d",
+      "permissionKeys": [
+        "NSLocationAlwaysUsageDescription",
+        "NSLocationUsageDescription",
+        "NSLocationWhenInUseUsageDescription",
+        "NSPhotoLibraryAddUsageDescription",
+        "NSPhotoLibraryUsageDescription"
+      ]
+    },
+    "kiwix": {
+      "developer": "Wikimedia CH",
+      "version": "3.20.0",
+      "price": "Free",
+      "minimumOs": "17.6",
+      "releasedAt": "2026-12-21",
+      "license": "GPL-3.0",
+      "commit": "28111a595fad77c809c45b2b597e1a6b14901704",
+      "permissionKeys": [
+        "NSCameraUsageDescription",
+        "NSLocationUsageDescription",
+        "NSLocationWhenInUseUsageDescription",
+        "NSPhotoLibraryAddUsageDescription"
+      ]
+    },
+    "standard-notes": {
+      "developer": "Standard Notes Ltd.",
+      "version": "3.203.0",
+      "price": "Free",
+      "minimumOs": "15.1",
+      "releasedAt": "2026-11-03",
+      "license": "AGPL-3.0",
+      "commit": "9cd8ddcf6aca08cca504310ad3b3aa144dc93079",
+      "permissionKeys": [
+        "NSCameraUsageDescription",
+        "NSFaceIDUsageDescription",
+        "NSLocationAlwaysUsageDescription",
+        "NSLocationWhenInUseUsageDescription",
+        "NSMicrophoneUsageDescription",
+        "NSPhotoLibraryUsageDescription"
+      ]
+    },
+    "simplenote": {
+      "developer": "Automattic, Inc.",
+      "version": "4.55",
+      "price": "Free",
+      "minimumOs": "15.0",
+      "releasedAt": "2024-11-04",
+      "license": "GPL-2.0",
+      "commit": "b98523148707dd5250f26e4f65f43ca7256c6b5b",
+      "permissionKeys": [
+        "NSContactsUsageDescription",
+        "NSFaceIDUsageDescription",
+        "NSPhotoLibraryUsageDescription"
+      ]
+    },
+    "wordpress": {
+      "developer": "Automattic, Inc.",
+      "version": "27.6",
+      "price": "Free",
+      "minimumOs": "18.0",
+      "releasedAt": "2026-12-10",
+      "license": "GPL-2.0",
+      "commit": "f601951b01c46b12212662aa311e8b66229e877c",
+      "permissionKeys": [
+        "NSCameraUsageDescription",
+        "NSLocationUsageDescription",
+        "NSLocationWhenInUseUsageDescription",
+        "NSMicrophoneUsageDescription",
+        "NSPhotoLibraryAddUsageDescription",
+        "NSPhotoLibraryUsageDescription"
+      ]
+    },
+    "swiftfin": {
+      "developer": "Anthony Lavado",
+      "version": "1.7.2",
+      "price": "Free",
+      "minimumOs": "18.6",
+      "releasedAt": "2026-12-15",
+      "license": "MPL-2.0",
+      "commit": "282be8aaa0018607ceef64a6f3f42088cf5e34b5",
+      "permissionKeys": [
+        "NSFaceIDUsageDescription",
+        "NSLocalNetworkUsageDescription",
+        "NSLocationWhenInUseUsageDescription"
+      ]
+    },
+    "immich": {
+      "developer": "FUTO Holdings, Inc.",
+      "version": "4.0.1",
+      "price": "Free",
+      "minimumOs": "15.0",
+      "releasedAt": "2026-12-22",
+      "license": "AGPL-3.0",
+      "commit": "91da5e36eb410e26ee699de945a23ff04fee8e05",
+      "permissionKeys": [
+        "NSCameraUsageDescription",
+        "NSFaceIDUsageDescription",
+        "NSLocalNetworkUsageDescription",
+        "NSLocationAlwaysAndWhenInUseUsageDescription",
+        "NSLocationUsageDescription",
+        "NSLocationWhenInUseUsageDescription",
+        "NSMicrophoneUsageDescription",
+        "NSPhotoLibraryAddUsageDescription",
+        "NSPhotoLibraryUsageDescription"
+      ]
+    },
+    "pocket-casts": {
+      "developer": "Automattic, Inc.",
+      "version": "8.26.3",
+      "price": "Free",
+      "minimumOs": "17.0",
+      "releasedAt": "2026-12-16",
+      "license": "MPL-2.0",
+      "commit": "562ee145f118dc54fa198b8465e9e199d530c6e7",
+      "permissionKeys": [
+        "NSBluetoothPeripheralUsageDescription",
+        "NSCameraUsageDescription",
+        "NSLocalNetworkUsageDescription",
+        "NSMicrophoneUsageDescription",
+        "NSPhotoLibraryAddUsageDescription",
+        "NSPhotoLibraryUsageDescription"
+      ]
+    },
+    "bookplayer": {
+      "developer": "BOOKPLAYER LLC",
+      "version": "6.1.0",
+      "price": "Free",
+      "minimumOs": "26.0",
+      "releasedAt": "2026-12-14",
+      "license": "GPL-3.0",
+      "commit": "5caf4c62932cd262691a3b86aa8fc8f4c62b7495",
+      "permissionKeys": [
+        "NSMicrophoneUsageDescription",
+        "NSSiriUsageDescription"
+      ]
+    },
+    "nextcloud": {
+      "developer": "Nextcloud GmbH",
+      "version": "35.3.1",
+      "price": "Free",
+      "minimumOs": "17.0",
+      "releasedAt": "2026-12-10",
+      "license": "GPL-3.0",
+      "commit": "18d128e67218780e455ae1ad3d94a876cfe18fb1",
+      "permissionKeys": [
+        "NSCameraUsageDescription",
+        "NSFaceIDUsageDescription",
+        "NSLocationAlwaysAndWhenInUseUsageDescription",
+        "NSLocationAlwaysUsageDescription",
+        "NSLocationWhenInUseUsageDescription",
+        "NSMicrophoneUsageDescription",
+        "NSPhotoLibraryAddUsageDescription",
+        "NSPhotoLibraryUsageDescription"
+      ]
+    },
+    "home-assistant": {
+      "developer": "Nabu Casa, Inc",
+      "version": "2026.12.0",
+      "price": "Free",
+      "minimumOs": "16.4",
+      "releasedAt": "2026-12-02",
+      "license": "Apache-2.0",
+      "commit": "3203c8e4840e8c637167d2a403311db0fcdab08a",
+      "permissionKeys": [
+        "NSBluetoothAlwaysUsageDescription",
+        "NSCameraUsageDescription",
+        "NSCrossWebsiteTrackingUsageDescription",
+        "NSFaceIDUsageDescription",
+        "NSFocusStatusUsageDescription",
+        "NSHealthShareUsageDescription",
+        "NSHealthUpdateUsageDescription",
+        "NSLocalNetworkUsageDescription",
+        "NSLocationAlwaysAndWhenInUseUsageDescription",
+        "NSLocationAlwaysUsageDescription",
+        "NSLocationTemporaryUsageDescription",
+        "NSLocationUsageDescription",
+        "NSLocationWhenInUseUsageDescription",
+        "NSMicrophoneUsageDescription",
+        "NSMotionUsageDescription",
+        "NSPhotoLibraryAddUsageDescription",
+        "NSPhotoLibraryUsageDescription",
+        "NSRemindersFullAccessUsageDescription",
+        "NSRemindersUsageDescription",
+        "NSSiriUsageDescription",
+        "NSSpeechRecognitionUsageDescription"
+      ]
+    },
+    "organic-maps": {
+      "developer": "Organic Maps OU",
+      "version": "2026.12.02",
+      "price": "Free",
+      "minimumOs": "15.0",
+      "releasedAt": "2026-12-07",
+      "license": "Apache-2.0",
+      "commit": "e2c2e249333c50cb5e6388b0ebc8845a8d949bc4",
+      "permissionKeys": [
+        "NSLocationWhenInUseUsageDescription"
+      ]
+    },
+    "open-food-facts": {
+      "developer": "Open Food Facts",
+      "version": "4.24",
+      "price": "Free",
+      "minimumOs": "13.0",
+      "releasedAt": "2026-08-27",
+      "license": "Apache-2.0",
+      "commit": "809e5f521d1bacebe956183ecb4ebc7c4d411452",
+      "permissionKeys": [
+        "NSCameraUsageDescription",
+        "NSPhotoLibraryUsageDescription"
+      ]
+    },
+    "blink-shell": {
+      "developer": "Blink Shell, Inc",
+      "version": "18.7.3",
+      "price": "Free",
+      "minimumOs": "17.6",
+      "releasedAt": "2026-11-16",
+      "license": "GPL-3.0",
+      "commit": "66691814d05f96d8338d4cbb5d081415ac481d67",
+      "permissionKeys": [
+        "NSAppleMusicUsageDescription",
+        "NSBluetoothPeripheralUsageDescription",
+        "NSCameraUsageDescription",
+        "NSFaceIDUsageDescription",
+        "NSLocationWhenInUseUsageDescription",
+        "NSSiriUsageDescription"
+      ]
+    },
+    "utm-se": {
+      "developer": "Turing Software, LLC",
+      "version": "5.0.9",
+      "price": "Free",
+      "minimumOs": "15.0",
+      "releasedAt": "2026-11-20",
+      "license": "Apache-2.0",
+      "commit": "3d4b8d8cb1ce93a8b1a9610695c12487685f0c15",
+      "permissionKeys": [
+        "NSLocalNetworkUsageDescription",
+        "NSLocationAlwaysAndWhenInUseUsageDescription",
+        "NSLocationAlwaysUsageDescription",
+        "NSLocationWhenInUseUsageDescription",
+        "NSMicrophoneUsageDescription"
+      ]
+    },
+    "delta": {
+      "developer": "Yvette Testut",
+      "version": "2.0.2",
+      "price": "Free",
+      "minimumOs": "17.4",
+      "releasedAt": "2026-11-23",
+      "license": "AGPL-3.0",
+      "commit": "5331b81c593d3fed20acfaea4d4465c993c60f71",
+      "permissionKeys": [
+        "NSLocalNetworkUsageDescription",
+        "NSMicrophoneUsageDescription",
+        "NSPhotoLibraryAddUsageDescription",
+        "NSPhotoLibraryUsageDescription"
+      ]
+    }
+  }
+}

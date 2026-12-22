@@ -1,0 +1,18 @@
+name: Claim a listing
+description: You make this app and want to manage its OpenStore listing
+title: "Claim: "
+body:
+  - type: input
+    id: app
+    attributes:
+      label: App
+      placeholder: https://github.com/owner/app
+    validations:
+      required: true
+  - type: textarea
+    id: proof
+    attributes:
+      label: How can we confirm it is yours?
+      description: For example, open this issue from an account that is a public member of the app's GitHub organization. This issue is public, so do not post private details or keys.
+    validations:
+      required: true

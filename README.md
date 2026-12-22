@@ -33,6 +33,8 @@ pnpm db:seed           # demo catalog and sample cases, for development only
 pnpm dev
 ```
 
+The catalog at `/apps` shows real open-source apps. The older storefront prototype, with fictional apps and checkout, only appears when `OPENSTORE_DEMO=1`. The prototype screens and tRPC procedures described below belong to that demo.
+
 For the iOS app, keep the server running, open `ios/OpenStoreShell.xcodeproj`, and run it on a simulator. After editing `ios/project.yml`, run `xcodegen generate` in `ios/`.
 
 Installing third-party apps on iOS requires Apple's approval as an alternative marketplace, so the iOS app does not install apps yet.
@@ -40,6 +42,7 @@ Installing third-party apps on iOS requires Apple's approval as an alternative m
 ## Architecture Docs
 
 - [Transparent review and removal](docs/architecture/transparency/README.md)
+- [App listings: what qualifies and how to add one](docs/community/listings.md)
 - [Global in-app purchase and subscription architecture](docs/architecture/global-payments/README.md)
 - [Global payments implementation checklist](docs/architecture/global-payments/IMPLEMENTATION-CHECKLIST.md)
 - [Apple App Store payment parity plan](docs/architecture/global-payments/APPLE-APP-STORE-PAYMENT-PARITY.md)

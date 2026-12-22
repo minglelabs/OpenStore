@@ -12,6 +12,7 @@
     "test:tdd": "vitest",
     "test:coverage": "vitest run --coverage",
     "typecheck": "tsc --noEmit",
+    "listings:refresh": "tsx scripts/refresh-listings.ts",
     "db:generate": "prisma generate",
     "db:push": "prisma db push",
     "db:seed": "tsx prisma/seed.ts && tsx prisma/seed-transparency.ts",

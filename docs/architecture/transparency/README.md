@@ -44,6 +44,6 @@ The iOS app downloads the log, recomputes every hash, and remembers the last hea
 | `GET /api/transparency/log?after=0&limit=500` | Raw entries and the current head |
 | `POST /api/transparency/events` | Records one event. Needs `Authorization: Bearer <actor key>` |
 
-Reads are also available through tRPC under `store.transparency`.
+Cases can cover any [listed app](../../community/listings.md). A developer key for a listed app uses the lowercase owner of its GitHub repository as its id.
 
 Actor keys come from `OPENSTORE_ACTOR_KEYS`, described in [`.env.example`](../../../.env.example). This is a stopgap until OpenStore has real accounts. With no keys configured, every write is refused.
