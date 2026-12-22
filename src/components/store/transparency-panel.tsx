@@ -1,12 +1,17 @@
+import { demoEnabled } from "@/lib/demo";
 import { listApps } from "@/lib/store-catalog-db";
 import { SectionHeading } from "@/components/store/section-heading";
 import { TransparencyForm } from "@/components/store/transparency-form";
 import { panelClass, statusLabels } from "@/components/store/transparency";
+import { listings } from "@/server/listings";
 import { policyRules } from "@/server/transparency/policy";
 import { getTransparencyReport } from "@/server/transparency/store";
 
 export async function TransparencyPanel({ role }: { role: "operator" | "developer" }) {
-  const [apps, { cases }] = await Promise.all([listApps(), getTransparencyReport()]);
+  const [demoApps, { cases }] = await Promise.all([
+    demoEnabled ? listApps() : [],
+    getTransparencyReport(),
+  ]);
 
   return (
     <section className={panelClass}>
@@ -22,7 +27,7 @@ export async function TransparencyPanel({ role }: { role: "operator" | "develope
       />
       <TransparencyForm
         role={role}
-        apps={apps.map(({ slug, name }) => ({ slug, name }))}
+        apps={[...listings, ...demoApps].map(({ slug, name }) => ({ slug, name }))}
         cases={cases.map((item) => ({
           id: item.id,
           label: `${item.id} ${item.appName} (${statusLabels[item.status]})`,

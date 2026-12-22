@@ -1,0 +1,273 @@
+[
+  {
+    "slug": "signal",
+    "name": "Signal",
+    "category": "Social",
+    "summary": "Private messages and calls, end-to-end encrypted by default.",
+    "repo": "signalapp/Signal-iOS",
+    "appStoreId": 874139669,
+    "permissionsPath": "Signal/Signal-Info.plist"
+  },
+  {
+    "slug": "simplex-chat",
+    "name": "SimpleX Chat",
+    "category": "Social",
+    "summary": "Encrypted messenger that works without user IDs.",
+    "repo": "simplex-chat/simplex-chat",
+    "appStoreId": 1605771084,
+    "permissionsPath": "apps/ios/SimpleX.xcodeproj/project.pbxproj"
+  },
+  {
+    "slug": "element-x",
+    "name": "Element X",
+    "category": "Social",
+    "summary": "Chat and calls on Matrix, an open network with many servers.",
+    "repo": "element-hq/element-x-ios",
+    "appStoreId": 1631335820,
+    "permissionsPath": "ElementX/SupportingFiles/Info.plist"
+  },
+  {
+    "slug": "mastodon",
+    "name": "Mastodon",
+    "category": "Social",
+    "summary": "The official app for the Mastodon social network.",
+    "repo": "mastodon/mastodon-ios",
+    "appStoreId": 1571998974,
+    "permissionsPath": "Mastodon/Resources/en-US.lproj/infoPlist.strings"
+  },
+  {
+    "slug": "ice-cubes",
+    "name": "Ice Cubes",
+    "category": "Social",
+    "summary": "An independent Mastodon client built with SwiftUI.",
+    "repo": "Dimillian/IceCubesApp",
+    "appStoreId": 6444915884,
+    "permissionsPath": "IceCubesApp.xcodeproj/project.pbxproj"
+  },
+  {
+    "slug": "bluesky",
+    "name": "Bluesky",
+    "category": "Social",
+    "summary": "The official app for the Bluesky social network.",
+    "repo": "bluesky-social/social-app",
+    "appStoreId": 6444370199,
+    "permissionsPath": "app.config.js"
+  },
+  {
+    "slug": "bitwarden",
+    "name": "Bitwarden",
+    "category": "Privacy and security",
+    "summary": "Password manager that syncs an encrypted vault.",
+    "repo": "bitwarden/ios",
+    "appStoreId": 1137397744,
+    "permissionsPath": "Bitwarden/Application/Support/Info.plist"
+  },
+  {
+    "slug": "proton-pass",
+    "name": "Proton Pass",
+    "category": "Privacy and security",
+    "summary": "Password manager with email aliases, from Proton.",
+    "repo": "protonpass/ios-pass",
+    "appStoreId": 6443490629,
+    "permissionsPath": "ProtonPass.xcodeproj/project.pbxproj"
+  },
+  {
+    "slug": "proton-vpn",
+    "name": "Proton VPN",
+    "category": "Privacy and security",
+    "summary": "VPN client for the Proton VPN service.",
+    "repo": "ProtonVPN/ios-mac-app",
+    "appStoreId": 1437005085,
+    "permissionsPath": "apps/ios/ProtonVPN/Info.plist"
+  },
+  {
+    "slug": "2fas",
+    "name": "2FAS",
+    "category": "Privacy and security",
+    "summary": "Stores and shows two-factor login codes.",
+    "repo": "twofas/2fas-ios",
+    "appStoreId": 1217793794,
+    "permissionsPath": "TwoFAS/TwoFAS/Other/Info.plist"
+  },
+  {
+    "slug": "ente-auth",
+    "name": "Ente Auth",
+    "category": "Privacy and security",
+    "summary": "Two-factor login codes with encrypted backup.",
+    "repo": "ente/ente",
+    "appStoreId": 6444121398,
+    "permissionsPath": "mobile/apps/auth/ios/Runner/Info.plist"
+  },
+  {
+    "slug": "firefox",
+    "name": "Firefox",
+    "category": "Browsing and reading",
+    "summary": "Mozilla's web browser for iPhone and iPad.",
+    "repo": "mozilla-mobile/firefox-ios",
+    "appStoreId": 989804926,
+    "permissionsPath": "firefox-ios/Client/Info.plist"
+  },
+  {
+    "slug": "duckduckgo",
+    "name": "DuckDuckGo",
+    "category": "Browsing and reading",
+    "summary": "Web browser with DuckDuckGo search and tracker blocking.",
+    "repo": "duckduckgo/apple-browsers",
+    "appStoreId": 663592361,
+    "permissionsPath": "iOS/DuckDuckGo/Info.plist"
+  },
+  {
+    "slug": "netnewswire",
+    "name": "NetNewsWire",
+    "category": "Browsing and reading",
+    "summary": "RSS reader for following websites and blogs.",
+    "repo": "Ranchero-Software/NetNewsWire",
+    "appStoreId": 1480640210,
+    "permissionsPath": "iOS/Resources/Info.plist"
+  },
+  {
+    "slug": "wikipedia",
+    "name": "Wikipedia",
+    "category": "Browsing and reading",
+    "summary": "The official app for reading and editing Wikipedia.",
+    "repo": "wikimedia/wikipedia-ios",
+    "appStoreId": 324715238,
+    "permissionsPath": "Wikipedia/Wikipedia-Info.plist"
+  },
+  {
+    "slug": "kiwix",
+    "name": "Kiwix",
+    "category": "Browsing and reading",
+    "summary": "Reads downloaded copies of Wikipedia and other sites offline.",
+    "repo": "kiwix/kiwix-apple",
+    "appStoreId": 997079563,
+    "permissionsPath": "project.yml"
+  },
+  {
+    "slug": "standard-notes",
+    "name": "Standard Notes",
+    "category": "Notes and publishing",
+    "summary": "Notes that sync with end-to-end encryption.",
+    "repo": "standardnotes/app",
+    "appStoreId": 1285392450,
+    "permissionsPath": "packages/mobile/ios/StandardNotes/Info.plist"
+  },
+  {
+    "slug": "simplenote",
+    "name": "Simplenote",
+    "category": "Notes and publishing",
+    "summary": "Plain, fast notes that sync between devices.",
+    "repo": "Automattic/simplenote-ios",
+    "appStoreId": 289429962,
+    "permissionsPath": "Simplenote/Supporting Files/Simplenote-Info.plist"
+  },
+  {
+    "slug": "wordpress",
+    "name": "WordPress",
+    "category": "Notes and publishing",
+    "summary": "Writes and manages WordPress sites from a phone.",
+    "repo": "wordpress-mobile/WordPress-iOS",
+    "appStoreId": 335703880,
+    "permissionsPath": "Sources/WordPress/Info.plist"
+  },
+  {
+    "slug": "swiftfin",
+    "name": "Swiftfin",
+    "category": "Media",
+    "summary": "Plays video from your own Jellyfin server.",
+    "repo": "jellyfin/Swiftfin",
+    "appStoreId": 1604098728,
+    "permissionsPath": "Swiftfin/Resources/Info.plist"
+  },
+  {
+    "slug": "immich",
+    "name": "Immich",
+    "category": "Media",
+    "summary": "Backs up photos and videos to your own Immich server.",
+    "repo": "immich-app/immich",
+    "appStoreId": 1613945652,
+    "permissionsPath": "mobile/ios/Runner/Info.plist"
+  },
+  {
+    "slug": "pocket-casts",
+    "name": "Pocket Casts",
+    "category": "Media",
+    "summary": "Podcast player with sync between devices.",
+    "repo": "Automattic/pocket-casts-ios",
+    "appStoreId": 414834813,
+    "permissionsPath": "podcasts/podcasts-Info.plist"
+  },
+  {
+    "slug": "bookplayer",
+    "name": "BookPlayer",
+    "category": "Media",
+    "summary": "Player for audiobook files you own.",
+    "repo": "TortugaPower/BookPlayer",
+    "appStoreId": 1138219998,
+    "permissionsPath": "BookPlayer/Info.plist"
+  },
+  {
+    "slug": "nextcloud",
+    "name": "Nextcloud",
+    "category": "Everyday",
+    "summary": "Opens and syncs files on your own Nextcloud server.",
+    "repo": "nextcloud/ios",
+    "appStoreId": 1125420102,
+    "permissionsPath": "Brand/iOSClient.plist"
+  },
+  {
+    "slug": "home-assistant",
+    "name": "Home Assistant",
+    "category": "Everyday",
+    "summary": "Controls a smart home that runs on your own server.",
+    "repo": "home-assistant/iOS",
+    "appStoreId": 1099568401,
+    "permissionsPath": "Sources/App/Resources/Info.plist"
+  },
+  {
+    "slug": "organic-maps",
+    "name": "Organic Maps",
+    "category": "Everyday",
+    "summary": "Offline maps and navigation based on OpenStreetMap.",
+    "repo": "organicmaps/organicmaps",
+    "appStoreId": 1567437057,
+    "permissionsPath": "iphone/Maps/OMaps.plist",
+    "license": "Apache-2.0"
+  },
+  {
+    "slug": "open-food-facts",
+    "name": "Open Food Facts",
+    "category": "Everyday",
+    "summary": "Scans food packages and shows data from a shared database.",
+    "repo": "openfoodfacts/smooth-app",
+    "appStoreId": 588797948,
+    "permissionsPath": "packages/smooth_app/ios/Runner/Info.plist"
+  },
+  {
+    "slug": "blink-shell",
+    "name": "Blink Shell",
+    "category": "Tools and emulation",
+    "summary": "Terminal with SSH and Mosh for remote servers.",
+    "repo": "blinksh/blink",
+    "appStoreId": 1594898306,
+    "permissionsPath": "Blink/Info.plist"
+  },
+  {
+    "slug": "utm-se",
+    "name": "UTM SE",
+    "category": "Tools and emulation",
+    "summary": "Runs older operating systems in a virtual machine.",
+    "repo": "utmapp/UTM",
+    "appStoreId": 1564628856,
+    "permissionsPath": "Platform/iOS/Info.plist"
+  },
+  {
+    "slug": "delta",
+    "name": "Delta",
+    "category": "Tools and emulation",
+    "summary": "Emulator for classic game consoles.",
+    "repo": "rileytestut/Delta",
+    "appStoreId": 1048524688,
+    "permissionsPath": "Delta/Supporting Files/Info.plist"
+  }
+]

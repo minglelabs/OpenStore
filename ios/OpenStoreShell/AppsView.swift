@@ -41,25 +41,45 @@ struct AppsView: View {
 
   var body: some View {
     NavigationStack {
-      Loadable(load: { try await (StoreAPI.get("catalog/apps") as CatalogResponse).apps }) { apps in
-        let matches = apps.filter {
+      Loadable(load: { try await StoreAPI.get("catalog/apps") as Catalog }) { catalog in
+        let matches = catalog.apps.filter { app in
           search.isEmpty
-            || $0.name.localizedCaseInsensitiveContains(search)
-            || $0.developer.localizedCaseInsensitiveContains(search)
-            || $0.category.localizedCaseInsensitiveContains(search)
+            || [app.name, app.developer, app.category, app.summary]
+              .contains { $0.localizedCaseInsensitiveContains(search) }
+        }
+        // Dictionary grouping loses order, so keep the order of the catalog.
+        let categories = matches.map(\.category).reduce(into: [String]()) { result, category in
+          if !result.contains(category) { result.append(category) }
         }
 
-        List(matches) { app in
-          NavigationLink(value: app) { AppRow(app: app) }
+        List {
+          ForEach(categories, id: \.self) { category in
+            Section(category) {
+              ForEach(matches.filter { $0.category == category }) { app in
+                NavigationLink(
+                  value: AppPage(app: app, checkedAt: catalog.checkedAt, links: catalog.links)
+                ) {
+                  AppRow(app: app)
+                }
+              }
+            }
+          }
+
+          if search.isEmpty {
+            Section {
+              Link("Suggest an open-source app", destination: catalog.links.suggest)
+            } footer: {
+              Text("Listed from public information. A listing does not mean the developer has joined OpenStore.")
+            }
+          }
         }
-        .listStyle(.plain)
         .overlay {
           if matches.isEmpty { ContentUnavailableView.search(text: search) }
         }
       }
-      .navigationTitle("Apps")
+      .navigationTitle("Open-source apps")
       .searchable(text: $search, prompt: "Apps, developers, categories")
-      .navigationDestination(for: CatalogApp.self) { AppDetailView(app: $0) }
+      .navigationDestination(for: AppPage.self) { AppDetailView(page: $0) }
       .navigationDestination(for: StoreCase.self) { CaseDetailView(item: $0) }
       .toolbar {
         Button("Web storefront", systemImage: "safari") { showsStorefront = true }
@@ -84,25 +104,25 @@ private struct AppRow: View {
 
   var body: some View {
     HStack(spacing: 14) {
-      AppIcon(app: app)
+      AppIcon(app: app, size: 48)
       VStack(alignment: .leading, spacing: 3) {
         Text(app.name).font(.headline)
-        Text(app.tagline)
+        Text(app.summary)
           .font(.subheadline)
           .foregroundStyle(.secondary)
-          .lineLimit(2)
+        if app.removed {
+          Text("Removed").font(.footnote.weight(.semibold)).foregroundStyle(.red)
+        }
       }
-      Spacer(minLength: 8)
-      Text(app.removed ? "Removed" : app.priceLabel)
-        .font(.footnote.weight(.semibold))
-        .foregroundStyle(app.removed ? Color.red : .secondary)
     }
     .padding(.vertical, 4)
   }
 }
 
 struct AppDetailView: View {
-  let app: CatalogApp
+  let page: AppPage
+
+  private var app: CatalogApp { page.app }
 
   var body: some View {
     Loadable(load: {
@@ -112,27 +132,48 @@ struct AppDetailView: View {
       List {
         Section {
           HStack(spacing: 16) {
-            AppIcon(app: app, size: 84)
+            AppIcon(app: app, size: 72)
             VStack(alignment: .leading, spacing: 4) {
               Text(app.name).font(.title2.weight(.bold))
               Text(app.developer).foregroundStyle(.secondary)
-              Text("Version \(app.version), \(app.priceLabel)")
+              Text("Not verified by the developer")
                 .font(.footnote)
                 .foregroundStyle(.secondary)
             }
           }
-          Text(app.description)
-        } footer: {
+          Text(app.summary)
           if !app.removed {
-            Text("Installing from this app needs Apple's marketplace approval, so it is not available yet.")
+            Link("View in the App Store", destination: app.appStoreUrl)
+            Link("Source code", destination: app.repoUrl)
           }
         }
 
-        if let removal = cases.first(where: { $0.kind == "removal" }), app.removed {
+        if app.removed, let removal = cases.first(where: { $0.kind == "removal" }) {
           Section("Why this app was removed") {
             Text(removal.events.last { $0.type == "APP_REMOVED" }?.statement ?? "")
             NavigationLink("See the full case", value: removal)
           }
+        }
+
+        Section {
+          LabeledContent("License", value: app.license)
+          LabeledContent("Price", value: app.price)
+          LabeledContent("Version", value: app.version)
+          LabeledContent("Released", value: app.releasedAt)
+          LabeledContent("Requires", value: "iOS \(app.minimumOs) or later")
+        } header: {
+          Text("Details")
+        } footer: {
+          Text("From GitHub and the US App Store, checked \(page.checkedAt).")
+        }
+
+        Section {
+          ForEach(app.permissions, id: \.self) { Text($0) }
+          Link("See the source file", destination: app.permissionsUrl)
+        } header: {
+          Text("Permissions it can ask for")
+        } footer: {
+          Text("Found in the public source code. The App Store build may differ.")
         }
 
         Section("Store decisions about this app") {
@@ -142,6 +183,11 @@ struct AppDetailView: View {
           ForEach(cases) { item in
             NavigationLink(value: item) { CaseRow(item: item) }
           }
+        }
+
+        Section("Is this your app?") {
+          Link("Claim the listing", destination: page.links.claim)
+          Link("Correct or remove it", destination: page.links.correct)
         }
       }
     }

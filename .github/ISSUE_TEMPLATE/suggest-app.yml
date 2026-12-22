@@ -1,0 +1,33 @@
+name: Suggest an app
+description: Suggest an open-source iOS app for the catalog
+title: "Suggest: "
+body:
+  - type: input
+    id: repo
+    attributes:
+      label: Source code
+      placeholder: https://github.com/owner/app
+    validations:
+      required: true
+  - type: input
+    id: store
+    attributes:
+      label: App Store link
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: What does it do?
+      description: One or two plain sentences. Tell us if you work on the app.
+    validations:
+      required: true
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before you send
+      options:
+        - label: The repository has an open-source license and is not archived.
+          required: true
+        - label: The source code is for the iOS app itself, not only a library or server.
+          required: true

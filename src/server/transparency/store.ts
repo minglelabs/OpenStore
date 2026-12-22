@@ -1,4 +1,5 @@
 import { prisma } from "@/lib/prisma";
+import { getListing } from "@/server/listings";
 import {
   computeStats,
   decide,
@@ -41,13 +42,13 @@ export async function appendEvent(input: {
       throw new TransparencyRuleError(command.caseId ? "Case not found." : "An app is required.");
     }
 
-    const app = await tx.app.findUnique({
-      where: { slug: appSlug },
-      include: { developer: true },
-    });
+    const developerId =
+      getListing(appSlug)?.developerId ??
+      (await tx.app.findUnique({ where: { slug: appSlug }, include: { developer: true } }))
+        ?.developer.slug;
 
-    if (!app) throw new TransparencyRuleError("App not found.");
-    if (actor.role === "developer" && app.developer.slug !== actor.id) {
+    if (!developerId) throw new TransparencyRuleError("App not found.");
+    if (actor.role === "developer" && developerId !== actor.id) {
       throw new TransparencyRuleError("Developers can only act on their own apps.");
     }
 
@@ -115,7 +116,7 @@ async function loadCases(where?: { appSlug?: string; caseId?: string }) {
   return cases
     .map((item) => ({
       ...item,
-      appName: names.get(item.appSlug) ?? item.appSlug,
+      appName: getListing(item.appSlug)?.name ?? names.get(item.appSlug) ?? item.appSlug,
       overdue: isOverdue(item, now),
     }))
     .sort((a, b) => b.updatedAt.localeCompare(a.updatedAt));

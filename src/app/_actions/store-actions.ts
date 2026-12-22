@@ -26,6 +26,7 @@ import {
   toggleNotification,
   unhidePurchase,
 } from "@/lib/store-service";
+import { demoEnabled } from "@/lib/demo";
 import { getRemovedAppSlugs } from "@/server/transparency/store";
 import { checkoutPlatforms, paymentMethodTypes } from "@/server/commerce/contracts/registry";
 
@@ -96,7 +97,13 @@ const resolveReportSchema = z.object({
   returnPath: z.string().trim().default("/ops-console"),
 });
 
+/** These actions have no access control, so they only run in the demo storefront. */
+function requireDemo() {
+  if (!demoEnabled) throw new Error("The demo storefront is turned off.");
+}
+
 function parseFormData<T>(formData: FormData, schema: z.ZodSchema<T>) {
+  requireDemo();
   const values = Object.fromEntries(formData.entries());
   return schema.parse(values);
 }
@@ -177,6 +184,7 @@ export async function unhidePurchaseAction(formData: FormData) {
 }
 
 export async function restorePurchasesAction(formData: FormData) {
+  requireDemo();
   const values = Object.fromEntries(formData.entries());
   const returnPath =
     typeof values.returnPath === "string" ? values.returnPath : "/library";

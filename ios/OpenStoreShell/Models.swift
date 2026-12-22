@@ -8,21 +8,41 @@ struct CatalogApp: Decodable, Identifiable, Hashable {
 
   let slug: String
   let name: String
-  let tagline: String
-  let description: String
-  let developer: String
   let category: String
-  let priceLabel: String
-  let rating: Double
+  let summary: String
+  let developer: String
+  let license: String
   let version: String
+  let price: String
+  let minimumOs: String
+  let releasedAt: String
+  let repoUrl: URL
+  let appStoreUrl: URL
+  let permissions: [String]
+  let permissionsUrl: URL
   let gradient: Gradient
   let removed: Bool
 
   var id: String { slug }
 }
 
-struct CatalogResponse: Decodable {
+struct Catalog: Decodable {
+  struct Links: Decodable, Hashable {
+    let suggest: URL
+    let claim: URL
+    let correct: URL
+  }
+
+  let checkedAt: String
+  let links: Links
   let apps: [CatalogApp]
+}
+
+/// An app together with the catalog details its page needs.
+struct AppPage: Hashable {
+  let app: CatalogApp
+  let checkedAt: String
+  let links: Catalog.Links
 }
 
 struct TransparencyReport: Decodable {
