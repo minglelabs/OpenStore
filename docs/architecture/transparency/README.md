@@ -24,7 +24,7 @@ A removed app stays in the catalog with its removal reason. New installs and pur
 - `body` is the exact JSON string that was hashed.
 - `hash = sha256(previousHash + "\n" + body)`, in lowercase hex.
 - The first `previousHash` is 64 zeros.
-- A database trigger refuses updates and deletions. Install it on every deployment with `pnpm db:guard-log`.
+- A database trigger refuses updates and deletions. `pnpm db:deploy` installs it together with the schema.
 
 The iOS app downloads the log, recomputes every hash, and remembers the last head it saw. If someone rewrites history and recomputes all hashes, devices that checked the log earlier still notice.
 
