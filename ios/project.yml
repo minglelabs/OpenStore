@@ -10,7 +10,7 @@ settings:
     IPHONEOS_DEPLOYMENT_TARGET: "18.0"
     TARGETED_DEVICE_FAMILY: "1,2"
     SUPPORTS_MACCATALYST: YES
-    OPENSTORE_BASE_URL: https://openstore.example.invalid/apps
+    OPENSTORE_BASE_URL: https://openstore-five.vercel.app/apps
 
 targets:
   OpenStoreShell:
