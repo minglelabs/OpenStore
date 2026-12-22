@@ -12,10 +12,13 @@ if (!connectionString) {
   throw new Error("DATABASE_URL is required to initialize Prisma.");
 }
 
+// The adapter ignores "?schema=" in the URL, although the Prisma CLI follows it.
+const schema = new URL(connectionString).searchParams.get("schema") ?? undefined;
+
 export const prisma =
   globalForPrisma.prisma ??
   new PrismaClient({
-    adapter: new PrismaPg({ connectionString }),
+    adapter: new PrismaPg({ connectionString }, { schema }),
     log: process.env.NODE_ENV === "development" ? ["warn", "error"] : ["error"],
   });
 
