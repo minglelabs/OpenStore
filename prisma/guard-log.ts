@@ -1,8 +1,9 @@
 import { prisma } from "../src/lib/prisma";
-import { installLogGuard } from "./log-guard";
+import { installLogGuard, lockTables } from "./log-guard";
 
 installLogGuard(prisma)
-  .then(() => console.log("The transparency log is now append-only."))
+  .then(() => lockTables(prisma))
+  .then(() => console.log("The transparency log is append-only and tables are locked to the owner."))
   .catch((error) => {
     console.error(error);
     process.exitCode = 1;
