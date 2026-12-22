@@ -1,7 +1,10 @@
 import { Badge } from "@/components/ui/badge";
 import { AppRow } from "@/components/store/app-row";
+import { TransparencyPanel } from "@/components/store/transparency-panel";
 import { SectionHeading } from "@/components/store/section-heading";
 import { getCaller } from "@/server/api/server";
+
+export const dynamic = "force-dynamic";
 
 export default async function DeveloperConsolePage() {
   const caller = getCaller();
@@ -16,6 +19,8 @@ export default async function DeveloperConsolePage() {
           description="This first pass keeps the scope operational: catalog, pricing model, report inbox, and recent sales."
         />
       </section>
+
+      <TransparencyPanel role="developer" />
 
       <section className="space-y-6">
         {entries.map((entry) => (

@@ -39,6 +39,17 @@
          </BuildableReference>
       </MacroExpansion>
       <Testables>
+         <TestableReference
+            skipped = "NO"
+            parallelizable = "NO">
+            <BuildableReference
+               BuildableIdentifier = "primary"
+               BlueprintIdentifier = "E06D2380C9AEC65F4E7164F4"
+               BuildableName = "OpenStoreTests.xctest"
+               BlueprintName = "OpenStoreTests"
+               ReferencedContainer = "container:OpenStoreShell.xcodeproj">
+            </BuildableReference>
+         </TestableReference>
       </Testables>
       <CommandLineArguments>
       </CommandLineArguments>

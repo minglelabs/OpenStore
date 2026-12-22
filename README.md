@@ -15,8 +15,31 @@ This repository is intended to become a full marketplace product, not only a vis
 - A developer console
 - An internal operations and moderation console
 
+## What Makes It Different
+
+1. **Transparent operation.** Every review decision and removal is public, cites a published rule, and can be appealed to a different operator. The record is tamper-evident, and the iOS app checks it on the device. See [Transparent review and removal](docs/architecture/transparency/README.md).
+2. **Lower in-app purchase fees.** Planned. Payments are not live yet.
+
+## Run It Locally
+
+You need Node.js, pnpm, and PostgreSQL 14 or later.
+
+```bash
+pnpm install
+cp .env.example .env   # set DATABASE_URL and OPENSTORE_ACTOR_KEYS
+pnpm db:generate
+pnpm db:push
+pnpm db:seed           # demo catalog and sample cases, for development only
+pnpm dev
+```
+
+For the iOS app, keep the server running, open `ios/OpenStoreShell.xcodeproj`, and run it on a simulator. After editing `ios/project.yml`, run `xcodegen generate` in `ios/`.
+
+Installing third-party apps on iOS requires Apple's approval as an alternative marketplace, so the iOS app does not install apps yet.
+
 ## Architecture Docs
 
+- [Transparent review and removal](docs/architecture/transparency/README.md)
 - [Global in-app purchase and subscription architecture](docs/architecture/global-payments/README.md)
 - [Global payments implementation checklist](docs/architecture/global-payments/IMPLEMENTATION-CHECKLIST.md)
 - [Apple App Store payment parity plan](docs/architecture/global-payments/APPLE-APP-STORE-PAYMENT-PARITY.md)
@@ -567,7 +590,7 @@ The recommended architecture is:
 
 - Build the product as a responsive React web app first
 - Use TypeScript, Tailwind CSS, shadcn-style components, tRPC, Prisma, and PostgreSQL
-- Add a native wrapper later only for device-specific capabilities such as installs, downloads, notifications, and deeper platform integration
+- Use the native iOS app for catalog browsing, transparency, and on-device log checks, and extend it later with installs, downloads, and notifications
 
 ### Why not a pure WebView-first product
 
@@ -588,7 +611,7 @@ The better direction is:
 
 ## Current Repository Status
 
-This repository currently contains an initial storefront prototype for the consumer app. It is not yet a complete marketplace product.
+This repository contains a storefront prototype, a native iOS app, and a working transparency log for reviews and removals. Installs, accounts, and payments are not live, so it is not yet a complete marketplace product.
 
 ## Current API Surface
 

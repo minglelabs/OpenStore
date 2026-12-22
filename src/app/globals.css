@@ -36,9 +36,12 @@ h3 {
   font-family: var(--font-display), serif;
 }
 
-a {
-  color: inherit;
-  text-decoration: none;
+/* Layered so that text color utilities on links still apply. */
+@layer base {
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
 }
 
 ::selection {

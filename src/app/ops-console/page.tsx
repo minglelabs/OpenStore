@@ -4,10 +4,13 @@ import {
   resolveAppReportAction,
   resolveDeveloperReportAction,
 } from "@/app/_actions/store-actions";
+import { TransparencyPanel } from "@/components/store/transparency-panel";
 import { SectionHeading } from "@/components/store/section-heading";
 import { SubmitButton } from "@/components/store/submit-button";
 import { Badge } from "@/components/ui/badge";
 import { getCaller } from "@/server/api/server";
+
+export const dynamic = "force-dynamic";
 
 export default async function OpsConsolePage() {
   const caller = getCaller();
@@ -48,6 +51,8 @@ export default async function OpsConsolePage() {
           </div>
         </div>
       </section>
+
+      <TransparencyPanel role="operator" />
 
       <section className="grid gap-6 lg:grid-cols-[1fr_1fr]">
         <div className="space-y-4">

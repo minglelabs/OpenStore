@@ -62,7 +62,32 @@ import {
   listDevelopers,
 } from "@/lib/store-catalog-db";
 import { createTRPCRouter, publicProcedure } from "@/server/api/trpc";
+import { TransparencyRuleError } from "@/server/transparency/cases";
+import { getPolicySnapshot } from "@/server/transparency/policy";
+import { assertAppAvailable, getCase, getTransparencyReport } from "@/server/transparency/store";
 import { checkoutPlatforms, paymentMethodTypes } from "@/server/commerce/contracts/registry";
+
+async function requireAvailable(appSlug: string) {
+  try {
+    await assertAppAvailable(appSlug);
+  } catch (error) {
+    if (error instanceof TransparencyRuleError) {
+      throw new TRPCError({ code: "FORBIDDEN", message: error.message });
+    }
+
+    throw error;
+  }
+}
+
+const transparencyRouter = createTRPCRouter({
+  report: publicProcedure.query(() => getTransparencyReport()),
+  case: publicProcedure.input(z.object({ id: z.string() })).query(async ({ input }) => {
+    const item = await getCase(input.id);
+    if (!item) throw new TRPCError({ code: "NOT_FOUND", message: "Case not found." });
+    return item;
+  }),
+  policy: publicProcedure.query(() => getPolicySnapshot()),
+});
 
 const appSlugSchema = z.object({ slug: z.string() });
 const developerSlugSchema = z.object({ slug: z.string() });
@@ -336,8 +361,9 @@ const libraryRouter = createTRPCRouter({
     .mutation(({ input }) => removeFromWishlist(input.slug)),
   queueInstall: publicProcedure
     .input(appMutationInputSchema)
-    .mutation(({ input }) => {
+    .mutation(async ({ input }) => {
       requireApp(input.slug);
+      await requireAvailable(input.slug);
       return queueInstall(input.slug);
     }),
   pauseDownload: publicProcedure
@@ -416,15 +442,21 @@ const checkoutRouter = createTRPCRouter({
     .query(({ input }) => getCheckoutOrderById(input.id)),
   create: publicProcedure
     .input(checkoutQuoteInputSchema)
-    .mutation(({ input }) => createCheckoutOrder(input)),
+    .mutation(async ({ input }) => {
+      await requireAvailable(input.appSlug);
+      return createCheckoutOrder(input);
+    }),
   confirm: publicProcedure
     .input(confirmCheckoutInputSchema)
-    .mutation(({ input }) =>
-      confirmCheckoutOrder({
+    .mutation(async ({ input }) => {
+      const order = getCheckoutOrderById(input.id);
+      if (order) await requireAvailable(order.appSlug);
+
+      return confirmCheckoutOrder({
         id: input.id,
         paymentMethod: input.paymentMethod,
-      }),
-    ),
+      });
+    }),
   cancel: publicProcedure
     .input(checkoutOrderIdSchema)
     .mutation(({ input }) => cancelCheckoutOrder(input.id)),
@@ -490,4 +522,5 @@ export const storeRouter = createTRPCRouter({
   checkout: checkoutRouter,
   ops: opsRouter,
   developerConsole: developerConsoleRouter,
+  transparency: transparencyRouter,
 });

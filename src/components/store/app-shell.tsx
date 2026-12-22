@@ -41,6 +41,12 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               </div>
               <div className="flex flex-wrap items-center gap-2">
                 <Link
+                  href="/transparency"
+                  className="rounded-full bg-white/75 px-4 py-2 text-sm font-medium text-[var(--ink-strong)] shadow-[inset_0_0_0_1px_rgba(19,38,65,0.08)]"
+                >
+                  Transparency
+                </Link>
+                <Link
                   href="/developer-console"
                   className="rounded-full bg-white/75 px-4 py-2 text-sm font-medium text-[var(--ink-strong)] shadow-[inset_0_0_0_1px_rgba(19,38,65,0.08)]"
                 >

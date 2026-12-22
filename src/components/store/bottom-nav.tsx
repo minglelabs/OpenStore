@@ -27,6 +27,12 @@ const items = [
   { href: "/account", label: "Account", icon: UserRound },
 ];
 
+// The bottom bar has room for six items, so phones reach this page from the header.
+const desktopItems = [
+  ...items,
+  { href: "/transparency", label: "Transparency", icon: ShieldCheck },
+];
+
 function isItemActive(pathname: string, href: string) {
   return pathname === href || (href !== "/today" && pathname.startsWith(href));
 }
@@ -41,7 +47,7 @@ export function DesktopNav() {
           Store Surfaces
         </p>
         <nav className="mt-4 space-y-2">
-          {items.map((item) => {
+          {desktopItems.map((item) => {
             const Icon = item.icon;
             const active = isItemActive(pathname, item.href);
 

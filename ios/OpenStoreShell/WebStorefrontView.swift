@@ -15,7 +15,8 @@ private enum ShellLoadState: Equatable {
   }
 }
 
-struct ContentView: View {
+/// The full web storefront, shown from the Apps tab.
+struct WebStorefrontView: View {
   @State private var loadState: ShellLoadState = .loading
   @State private var reloadToken = UUID()
 
@@ -28,7 +29,7 @@ struct ContentView: View {
           loadState: $loadState,
           reloadToken: reloadToken,
         )
-        .ignoresSafeArea()
+        .ignoresSafeArea(edges: .bottom)
 
         if loadState.isLoading {
           HStack(spacing: 10) {
@@ -69,43 +70,6 @@ struct ContentView: View {
   }
 }
 
-private enum AppConfiguration {
-  struct ConfigurationError: Error {
-    let message: String
-  }
-
-  struct ResolvedConfiguration {
-    let baseURL: URL
-  }
-
-  static func resolve() -> Result<ResolvedConfiguration, ConfigurationError> {
-    let environmentURL = ProcessInfo.processInfo.environment["OPENSTORE_BASE_URL"]
-    let infoURL = Bundle.main.object(forInfoDictionaryKey: "OpenStoreBaseURL") as? String
-    let rawURL = (environmentURL ?? infoURL ?? "").trimmingCharacters(in: .whitespacesAndNewlines)
-
-    guard !rawURL.isEmpty else {
-      return .failure(
-        ConfigurationError(
-          message:
-            "No storefront URL is configured. Provide OPENSTORE_BASE_URL before launching the shell."
-        )
-      )
-    }
-
-    guard let url = URL(string: rawURL), let scheme = url.scheme else {
-      return .failure(ConfigurationError(message: "The configured storefront URL is invalid: \(rawURL)"))
-    }
-
-    guard scheme == "http" || scheme == "https" else {
-      return .failure(
-        ConfigurationError(message: "The storefront URL must use http or https: \(rawURL)")
-      )
-    }
-
-    return .success(ResolvedConfiguration(baseURL: url))
-  }
-}
-
 private struct WebContainerView: UIViewRepresentable {
   let url: URL
   @Binding var loadState: ShellLoadState
@@ -128,7 +92,7 @@ private struct WebContainerView: UIViewRepresentable {
   }
 
   func updateUIView(_ webView: WKWebView, context: Context) {
-    guard context.coordinator.lastReloadToken != reloadToken || webView.url == nil else {
+    guard context.coordinator.lastReloadToken != reloadToken else {
       return
     }
 
@@ -262,7 +226,7 @@ private struct WebContainerView: UIViewRepresentable {
   }
 }
 
-private struct FailureCard: View {
+struct FailureCard: View {
   let title: String
   let message: String
   let urlString: String

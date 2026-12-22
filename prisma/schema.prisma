@@ -913,3 +913,17 @@ enum DisputeStatus {
   LOST
   ACCEPTED
 }
+
+/// Append-only public record of review and removal decisions.
+/// `body` is the exact JSON string covered by `hash`. Never update or delete rows.
+model TransparencyEntry {
+  seq          Int    @id
+  caseId       String
+  appSlug      String
+  body         String
+  previousHash String @unique
+  hash         String @unique
+
+  @@index([caseId])
+  @@index([appSlug])
+}
